@@ -8,6 +8,7 @@ export const siteConfig: SiteConfig = {
 	subtitle: "Powered by Mizuki",
 	siteURL: "https://mizuki.anka2.top/", // 请替换为你的站点URL，以斜杠结尾
 	siteStartDate: "2025-09-28", // 站点开始运行日期，用于站点统计组件计算运行天数
+	timeZone: "Asia/Shanghai", // 文章日期使用的 IANA 时区，可改为 Asia/Tokyo、Europe/Berlin 等
 
 	lang: SITE_LANG,
 
@@ -26,6 +27,7 @@ export const siteConfig: SiteConfig = {
 		timeline: true, // 时间线页面开关
 		albums: true, // 相册页面开关
 		devices: true, // 设备页面开关
+		aiTools: true, // AI 工具页面开关
 	},
 
 	// 顶栏标题配置
@@ -40,10 +42,15 @@ export const siteConfig: SiteConfig = {
 		logo: "assets/home/default-logo.webp",
 	},
 
-	// 页面自动缩放配置
+	// 旧版页面自动缩放配置。默认关闭，页面尺寸优先交由响应式布局处理。
 	pageScaling: {
-		enable: true, // 是否开启自动缩放
+		enable: false, // 兼容旧站点的可选缩放；不建议通过根字号控制整体布局
 		targetWidth: 1500, // 目标宽度，低于此宽度时开始缩放
+	},
+
+	font: {
+		// custom 保持 ZenMaruGothic -> Loli -> 系统字体的显示顺序；system 不加载任何自定义字体
+		mode: "custom",
 	},
 
 	bangumi: {
@@ -84,6 +91,14 @@ export const siteConfig: SiteConfig = {
 		categoryBar: {
 			enable: true, // 是否在文章列表页显示分类导航条
 		},
+	},
+
+	// 文章页超宽屏布局配置
+	// 在 2K/4K 视口下扩展文章容器、侧栏与正文阅读轨道；1920px 以下不生效。
+	// 与 pageScaling 互不影响：断点按 CSS 视口判断，且 pageScaling 在 2000px 以上是空操作。
+	ultrawidePostLayout: {
+		enable: true, // 访客未手动切换时的初始状态
+		allowSwitch: true, // 是否在设置面板中显示开关
 	},
 
 	// 标签样式配置
@@ -196,26 +211,6 @@ export const siteConfig: SiteConfig = {
 		// }
 	],
 
-	// 字体配置
-	font: {
-		// 注意：自定义字体需要在 src/styles/main.css 中引入字体文件
-		// 注意：字体子集优化功能目前仅支持 TTF 格式字体,开启后需要在生产环境才能看到效果,在Dev环境下显示的是浏览器默认字体!
-		asciiFont: {
-			// 英文字体 - 优先级最高
-			// 指定为英文字体则无论字体包含多大范围，都只会保留 ASCII 字符子集
-			fontFamily: "ZenMaruGothic-Medium",
-			fontWeight: "400",
-			localFonts: ["ZenMaruGothic-Medium.ttf"],
-			enableCompress: true, // 启用字体子集优化，减少字体文件大小
-		},
-		cjkFont: {
-			// 中日韩字体 - 作为回退字体
-			fontFamily: "萝莉体 第二版",
-			fontWeight: "500",
-			localFonts: ["loli.ttf"],
-			enableCompress: true, // 启用字体子集优化，减少字体文件大小
-		},
-	},
 	showLastModified: true, // 控制"上次编辑"卡片显示的开关
 	pageProgressBar: {
 		enable: true, // 启用页面顶部进度条
